@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+      - ./users.json:/var/www/html/users.json
+      - ./error.log:/var/www/html/error.log
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+    restart: unless-stopped
+    
+  # Optional: Add a cron service for periodic tasks
+  cron:
+    image: alpine:latest
+    volumes:
+      - ./crontab:/etc/crontabs/root
+    command: crond -f -d 8
+    restart: unless-stopped
